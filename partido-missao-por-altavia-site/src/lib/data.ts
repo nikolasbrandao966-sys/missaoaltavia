@@ -169,7 +169,7 @@ const SQLITE_DDL = [
   'CREATE TABLE IF NOT EXISTS "Member" ("id" TEXT NOT NULL PRIMARY KEY, "fullName" TEXT NOT NULL, "email" TEXT NOT NULL, "phone" TEXT, "city" TEXT NOT NULL, "region" TEXT NOT NULL, "birthYear" INTEGER, "motivation" TEXT, "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)',
   'CREATE UNIQUE INDEX IF NOT EXISTS "Member_email_key" ON "Member"("email")',
   'CREATE TABLE IF NOT EXISTS "ContactMessage" ("id" TEXT NOT NULL PRIMARY KEY, "name" TEXT NOT NULL, "email" TEXT NOT NULL, "subject" TEXT NOT NULL, "message" TEXT NOT NULL, "read" BOOLEAN NOT NULL DEFAULT false, "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)',
-  'CREATE TABLE IF NOT EXISTS "Candidacy" ("id" TEXT NOT NULL PRIMARY KEY, "position" TEXT NOT NULL, "election" TEXT NOT NULL, "candidate" TEXT NOT NULL, "slogan" TEXT, "proposal" TEXT, "status" TEXT NOT NULL DEFAULT 'Anunciada', "order" INTEGER NOT NULL DEFAULT 0, "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)',
+  `CREATE TABLE IF NOT EXISTS "Candidacy" ("id" TEXT NOT NULL PRIMARY KEY, "position" TEXT NOT NULL, "election" TEXT NOT NULL, "candidate" TEXT NOT NULL, "slogan" TEXT, "proposal" TEXT, "status" TEXT NOT NULL DEFAULT 'Anunciada', "order" INTEGER NOT NULL DEFAULT 0, "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
   'CREATE TABLE IF NOT EXISTS "PartyStat" ("id" TEXT NOT NULL PRIMARY KEY, "key" TEXT NOT NULL, "label" TEXT NOT NULL, "value" INTEGER NOT NULL, "suffix" TEXT, "order" INTEGER NOT NULL)',
   'CREATE UNIQUE INDEX IF NOT EXISTS "PartyStat_key_key" ON "PartyStat"("key")',
 ]
@@ -180,7 +180,7 @@ const POSTGRES_DDL = [
   'CREATE TABLE IF NOT EXISTS "Member" ("id" TEXT NOT NULL, "fullName" TEXT NOT NULL, "email" TEXT NOT NULL, "phone" TEXT, "city" TEXT NOT NULL, "region" TEXT NOT NULL, "birthYear" INTEGER, "motivation" TEXT, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "Member_pkey" PRIMARY KEY ("id"))',
   'CREATE UNIQUE INDEX IF NOT EXISTS "Member_email_key" ON "Member"("email")',
   'CREATE TABLE IF NOT EXISTS "ContactMessage" ("id" TEXT NOT NULL, "name" TEXT NOT NULL, "email" TEXT NOT NULL, "subject" TEXT NOT NULL, "message" TEXT NOT NULL, "read" BOOLEAN NOT NULL DEFAULT false, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "ContactMessage_pkey" PRIMARY KEY ("id"))',
-  'CREATE TABLE IF NOT EXISTS "Candidacy" ("id" TEXT NOT NULL, "position" TEXT NOT NULL, "election" TEXT NOT NULL, "candidate" TEXT NOT NULL, "slogan" TEXT, "proposal" TEXT, "status" TEXT NOT NULL DEFAULT 'Anunciada', "order" INTEGER NOT NULL DEFAULT 0, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "Candidacy_pkey" PRIMARY KEY ("id"))',
+  `CREATE TABLE IF NOT EXISTS "Candidacy" ("id" TEXT NOT NULL, "position" TEXT NOT NULL, "election" TEXT NOT NULL, "candidate" TEXT NOT NULL, "slogan" TEXT, "proposal" TEXT, "status" TEXT NOT NULL DEFAULT 'Anunciada', "order" INTEGER NOT NULL DEFAULT 0, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "Candidacy_pkey" PRIMARY KEY ("id"))`,
   'CREATE TABLE IF NOT EXISTS "PartyStat" ("id" TEXT NOT NULL, "key" TEXT NOT NULL, "label" TEXT NOT NULL, "value" INTEGER NOT NULL, "suffix" TEXT, "order" INTEGER NOT NULL, CONSTRAINT "PartyStat_pkey" PRIMARY KEY ("id"))',
   'CREATE UNIQUE INDEX IF NOT EXISTS "PartyStat_key_key" ON "PartyStat"("key")',
 ]
